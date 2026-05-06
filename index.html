@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spokes AI Agents | Knowledge26 Lab</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>*{margin:0;padding:0;box-sizing:border-box;}body{font-family:'Outfit',sans-serif;background:#061525;color:#e8f4f8;min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden;}.header-img,.footer-img{width:100%;display:block;flex-shrink:0;}.quiz-card{background:rgba(10,31,51,0.85);border:1px solid rgba(98,216,78,0.15);border-radius:12px;padding:32px 24px;max-width:420px;width:100%;box-shadow:0 0 20px rgba(98,216,78,0.25);}.quiz-title{font-size:1.5rem;font-weight:700;color:#62d84e;margin-bottom:16px;}.question{font-size:1.1rem;font-weight:500;color:#e8f4f8;margin-bottom:18px;}.choices{display:flex;flex-direction:column;gap:12px;margin-bottom:18px;}.choice-btn{background:linear-gradient(135deg,#62d84e,#00c7b1);color:#061525;font-weight:700;border:none;border-radius:10px;padding:12px 24px;cursor:pointer;transition:transform .1s;}.choice-btn:hover{transform:translateY(-2px);box-shadow:0 0 8px #62d84e;}.feedback{font-size:1rem;color:#7a9bb5;margin-bottom:12px;min-height:24px;}.score{font-size:1.1rem;color:#00c7b1;font-weight:600;margin-bottom:18px;}.restart-btn{background:linear-gradient(135deg,#00c7b1,#62d84e);color:#061525;font-weight:700;border:none;border-radius:10px;padding:10px 22px;cursor:pointer;margin-top:10px;}.restart-btn:hover{transform:translateY(-2px);box-shadow:0 0 8px #00c7b1;}@media(max-width:600px){.quiz-card{padding:18px 8px;max-width:98vw;}}</style>
+</head>
+<body>
+  <img src="https://raw.githubusercontent.com/testmail-ihub/spokes-ai-assets/main/header-banner.jpg" class="header-img" alt="Header" style="min-height:140px;background:#061525;" />
+  <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:40px 20px;">
+    <div class="quiz-card">
+      <div class="quiz-title">ServiceNow Release Quiz</div>
+      <div class="score" id="score"></div>
+      <div class="question" id="question"></div>
+      <div class="choices" id="choices"></div>
+      <div class="feedback" id="feedback"></div>
+      <button class="restart-btn" id="restart" style="display:none;">Restart Quiz</button>
+    </div>
+  </div>
+  <img src="https://raw.githubusercontent.com/testmail-ihub/spokes-ai-assets/main/footer-banner.jpg" class="footer-img" alt="Footer" style="min-height:28px;background:#0a1f33;" />
+  <script>const quiz=[{q:"What is the codename for the ServiceNow release in 2020?",c:["Paris","Orlando","Quebec","Rome"],a:0},{q:"Which release introduced Flow Designer?",c:["London","Madrid","New York","Orlando"],a:1},{q:"What year was the ServiceNow 'Geneva' release launched?",c:["2015","2016","2017","2018"],a:0},{q:"Which feature was first available in the 'Quebec' release?",c:["App Engine Studio","Flow Designer","Virtual Agent","Performance Analytics"],a:0},{q:"What is the codename for the ServiceNow release after 'Rome'?",c:["San Diego","Tokyo","Utah","Vancouver"],a:0}];let idx=0,score=0,answered=false;const qDiv=document.getElementById('question'),cDiv=document.getElementById('choices'),fDiv=document.getElementById('feedback'),sDiv=document.getElementById('score'),rBtn=document.getElementById('restart');function showQ(){sDiv.textContent=`Question ${idx+1} of 5`;qDiv.textContent=quiz[idx].q;cDiv.innerHTML='';fDiv.textContent='';answered=false;quiz[idx].c.forEach((t,i)=>{const b=document.createElement('button');b.className='choice-btn';b.textContent=t;b.onclick=()=>answer(i);cDiv.appendChild(b);});}function answer(i){if(answered)return;answered=true;if(i===quiz[idx].a){score++;fDiv.textContent='Correct! 🎉';}else{fDiv.textContent='Incorrect.';}setTimeout(()=>{idx++;if(idx<quiz.length){showQ();}else{showScore();}},900);}function showScore(){qDiv.textContent='Quiz Complete!';cDiv.innerHTML='';fDiv.textContent=`Your score: ${score} / 5`;sDiv.textContent='';rBtn.style.display='inline-block';}rBtn.onclick=()=>{idx=0;score=0;rBtn.style.display='none';showQ();};showQ();</script>
+</body>
+</html>
